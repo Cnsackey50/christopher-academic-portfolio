@@ -4,6 +4,7 @@ backend:
   branch: main
   base_url: https://christopher-academic-portfolio.vercel.app
   auth_endpoint: api/auth
+  auth_scope: public_repo
 media_folder: Christopher_Website_Deployment/assets
 public_folder: /assets
 publish_mode: editorial_workflow
