@@ -117,7 +117,15 @@
       "link_label": "View details ↗"
     }
   ],
-  "updates": [],
+  "updates": [
+    {
+      "label": "November 28, 2026",
+      "title": "Launch of My Academic and Research Portfolio",
+      "description": "I am pleased to announce the launch of my academic and research portfolio, a dedicated platform for sharing my ongoing research, computational projects, academic activities and professional development.\n\nMy current research interests span graph theory, computational complexity, algorithms, dynamical systems and computational neuroscience.\n\nThrough this platform, I look forward to sharing research progress, publications, mathematical insights and opportunities for academic collaboration.\n\nVisitors can now subscribe to my academic newsletter to receive future updates directly in their inbox.",
+      "link": "https://christopher-academic-portfolio.vercel.app/#subscribe",
+      "link_label": "Subscribe to my academic newsletter"
+    }
+  ],
   "publications": [],
   "toolkit": "Python · C++ · MATLAB · R · NumPy · SciPy · pandas · LaTeX · Git · GitHub · Linux",
   "cv_pdf": "assets/Christopher-Nii-Sackey-CV.pdf",
