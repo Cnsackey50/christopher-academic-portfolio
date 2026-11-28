@@ -2,9 +2,9 @@ backend:
   name: github
   repo: Cnsackey50/christopher-academic-portfolio
   branch: main
-  base_url: https://REPLACE-WITH-YOUR-VERCEL-DOMAIN.vercel.app
+  base_url: https://christopher-academic-portfolio.vercel.app
   auth_endpoint: api/auth
-media_folder: assets
+media_folder: Christopher_Website_Deployment/assets
 public_folder: /assets
 publish_mode: editorial_workflow
 collections:
@@ -13,7 +13,7 @@ collections:
   files:
   - name: profile
     label: Website content
-    file: content/profile.json
+    file: Christopher_Website_Deployment/content/profile.json
     format: json
     fields:
     - name: intro
