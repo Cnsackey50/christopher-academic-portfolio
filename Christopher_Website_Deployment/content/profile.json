@@ -11,7 +11,7 @@
   "research_0_3": "My approach combines combinatorial proofs, exact algorithms and SAT-based computational experiments to investigate mathematical conjectures and verify finite examples.",
   "research_1_0": "Applied mathematics · Ongoing",
   "research_1_1": "Intrinsic diversity in electrically coupled neurons",
-  "research_1_2": "Research with Professor Alessandro on phase locking and adaptive parameter estimation in heterogeneous FitzHugh–Nagumo networks.",
+  "research_1_2": "Research on phase locking and adaptive parameter estimation in heterogeneous FitzHugh–Nagumo networks.",
   "research_1_3": "I investigate how electrical coupling, intrinsic firing-frequency differences and network topology affect collective rhythms and voltage-only parameter estimation. The project combines nonlinear differential equations, graph Laplacians, stability analysis and numerical experiments.",
   "opp_0_0": "Fall 2027 entry",
   "opp_0_1": "PhD opportunities",
@@ -112,7 +112,7 @@
     {
       "label": "2022–2023",
       "title": "Top Performer, Data Science and Analytics Competition",
-      "description": "UCC Dataton Mining",
+      "description": "UCC Datathon Mining",
       "link": "",
       "link_label": "View details ↗"
     }
@@ -122,7 +122,7 @@
       "label": "November 28, 2026",
       "title": "Launch of My Academic and Research Portfolio",
       "description": "I am pleased to announce the launch of my academic and research portfolio, a dedicated platform for sharing my ongoing research, computational projects, academic activities and professional development.\n\nMy current research interests span graph theory, computational complexity, algorithms, dynamical systems and computational neuroscience.\n\nThrough this platform, I look forward to sharing research progress, publications, mathematical insights and opportunities for academic collaboration.\n\nVisitors can now subscribe to my academic newsletter to receive future updates directly in their inbox.",
-      "link": "https://christopher-academic-portfolio.vercel.app/#subscribe",
+      "link": "https://christopher-academic-portfolio.vercel.app/news.html#subscribe",
       "link_label": "Subscribe to my academic newsletter"
     }
   ],
