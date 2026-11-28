@@ -1,11 +1,11 @@
-# Academic portfolio
+# Academic portfolio with Decap CMS
 
-## GitHub Pages deployment
-1. Extract this ZIP.
-2. Upload all extracted files and the assets folder to the root of your GitHub Pages repository (for a personal site, Cnsackey50.github.io).
-3. Commit to main. In Settings → Pages, select Deploy from a branch, main, / (root), then Save.
-4. Open the URL displayed by GitHub Pages.
+## Deploy on Vercel
+1. Extract ZIP and upload all contents (including api, admin, content, assets, vercel.json) into the existing Vercel project root in GitHub. If Vercel uses a subfolder, use that folder instead. In admin/config.yml set `repo` to the actual owner/repository and `file` and `media_folder` to repository-relative paths (prefix with the subfolder if applicable). Keep public_folder `/assets`.
+2. Set `base_url` in admin/config.yml to your exact production HTTPS website origin, no trailing slash. Use the same origin for all login steps. Set branch to the deployed branch (normally main).
+3. GitHub > Settings > Developer settings > OAuth Apps > New OAuth App. Homepage URL: your production origin. Authorization callback URL: your production origin followed by `/api/callback`. Register; generate a client secret.
+4. Vercel project > Settings > Environment Variables: add GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET, SITE_ORIGIN (exact production origin), CMS_GITHUB_USER (your GitHub login, Cnsackey50). Use Production environment. Never commit the secret. Redeploy.
+5. Open your production URL followed by `/admin/`, log in with GitHub and authorize. GitHub repo scope permits repository access; review the permission screen. The callback restricts login to CMS_GITHUB_USER; GitHub also enforces repository permissions. Do not use this OAuth app for unrelated sites.
+6. Academic portfolio > Website content. Edit, save draft, then publish through editorial workflow. Publishing commits to GitHub and Vercel should redeploy. If branch protection prevents publishing, merge the CMS pull request in GitHub.
 
-No build step or external dependencies. Preview by opening index.html locally.
-
-The CV is the supplied document, unchanged, with a PDF conversion. It includes a phone number; review before public deployment. Research descriptions intentionally omit unpublished results. External links should be checked before publishing.
+The public homepage has static fallback content and loads content/profile.json when served over HTTP. New publications and research updates appear only when populated. The CV and portrait are editable uploads. Review all public files, especially personal contact information in the CV and unpublished research. Drafts in a public repository are not confidential. No secrets are included. OAuth and deployment must be tested on your live domain. Local preview: python -m http.server 8000, then http://localhost:8000/ (public page only). This package targets Vercel, not GitHub Pages authentication.
