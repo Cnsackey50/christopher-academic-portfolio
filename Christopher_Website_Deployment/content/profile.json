@@ -1,0 +1,125 @@
+{
+  "intro": "I am an M.S. Mathematics student at Purdue University Fort Wayne. My research connects graph theory, computational complexity, dynamical systems and scientific computing through rigorous mathematical analysis and reproducible computation.",
+  "headline": "Understanding complex systems through mathematics and computation.",
+  "availability": "Fall 2027 PhD programs, research and industry internships.",
+  "portrait": "assets/profile.jpg",
+  "about_0": "My interests span pure and applied mathematics, with a particular focus on graph-based models, algorithms and mathematical mechanisms underlying complex systems.",
+  "about_1": "I earned a B.Ed. in Mathematics and Accounting with honors (GPA 3.8/4.0) from the University of Cape Coast, Ghana, before beginning graduate studies at Purdue University Fort Wayne. My background includes teaching, research assistance and computational projects.",
+  "research_0_0": "Discrete mathematics · Ongoing",
+  "research_0_1": "Graph colorings and computational complexity",
+  "research_0_2": "Research with Professor Vahan Mkrtchyan on structural properties of cubic graphs, generalized edge colorings, graph transformations and the complexity of coloring problems.",
+  "research_0_3": "My approach combines combinatorial proofs, exact algorithms and SAT-based computational experiments to investigate mathematical conjectures and verify finite examples.",
+  "research_1_0": "Applied mathematics · Ongoing",
+  "research_1_1": "Intrinsic diversity in electrically coupled neurons",
+  "research_1_2": "Research with Professor Alessandro on phase locking and adaptive parameter estimation in heterogeneous FitzHugh–Nagumo networks.",
+  "research_1_3": "I investigate how electrical coupling, intrinsic firing-frequency differences and network topology affect collective rhythms and voltage-only parameter estimation. The project combines nonlinear differential equations, graph Laplacians, stability analysis and numerical experiments.",
+  "opp_0_0": "Fall 2027 entry",
+  "opp_0_1": "PhD opportunities",
+  "opp_0_2": "I am interested in doctoral programs in mathematics, applied and computational mathematics, and related interdisciplinary fields, including scientific computing, algorithms, dynamical systems and engineering mathematics.",
+  "opp_1_0": "Research & industry",
+  "opp_1_1": "Internship opportunities",
+  "opp_1_2": "I am seeking graduate research and industry internships in data science, mathematical modeling, optimization, scientific computing and computational engineering. I am interested in applying Python, C++, MATLAB and mathematical analysis to practical problems.",
+  "opp_intro": "I am seeking opportunities to apply mathematical reasoning and computational methods to challenging research and real-world problems. I welcome inquiries from prospective PhD supervisors, research groups and industry teams.",
+  "projects": [
+    {
+      "label": "ONGOING · DISCRETE",
+      "title": "Structural graph theory and generalized colorings",
+      "description": "Exploring graph constructions, coloring obstructions and structural relationships in cubic graphs through proof and computational verification.",
+      "link": "",
+      "link_label": "View details ↗"
+    },
+    {
+      "label": "ONGOING · ALGORITHMS",
+      "title": "Exact algorithms for graph coloring",
+      "description": "Investigating computational complexity, branching strategies and efficient exact approaches to generalized coloring problems.",
+      "link": "",
+      "link_label": "View details ↗"
+    },
+    {
+      "label": "ONGOING · APPLIED",
+      "title": "Phase locking and adaptive estimation",
+      "description": "Studying heterogeneous neuronal oscillators using voltage-difference coupling, numerical ODE integration, firing-frequency analysis and adaptive estimation. A research objective is to understand how spatial arrangements influence estimation error.",
+      "link": "",
+      "link_label": "View details ↗"
+    },
+    {
+      "label": "EARLIER RESEARCH",
+      "title": "Generative AI in mathematics teacher education",
+      "description": "Undergraduate research examining opportunities and challenges associated with generative AI in pre-service mathematics education.",
+      "link": "",
+      "link_label": "View details ↗"
+    },
+    {
+      "label": "Coursework · C++",
+      "title": "Directed cycle detection",
+      "description": "Implemented iterative removal of vertices with no incoming edges to detect cycles in directed graphs.",
+      "link": "https://github.com/Cnsackey50/Network-Science/blob/main/Algorithm1",
+      "link_label": "View code ↗"
+    },
+    {
+      "label": "Data science · Python",
+      "title": "Soccer player analysis and position classification",
+      "description": "Explored player performance using PCA, clustering and classification methods.",
+      "link": "https://github.com/Cnsackey50/Dataton-Mining/blob/main/Dimensionality.ipynb",
+      "link_label": "View notebook ↗"
+    }
+  ],
+  "experience": [
+    {
+      "label": "2026 — PRESENT",
+      "title": "Graduate Teaching Assistant",
+      "description": "Purdue University Fort Wayne · Department of Mathematical Sciences\nPractical Quantitative Reasoning (MA 14000).",
+      "link": "",
+      "link_label": "View details ↗"
+    },
+    {
+      "label": "2026 — 2027",
+      "title": "Graduate Student Representative",
+      "description": "Senate Curriculum Subcommittee · Purdue University Fort Wayne",
+      "link": "",
+      "link_label": "View details ↗"
+    },
+    {
+      "label": "2025 — 2026",
+      "title": "Teaching Assistant",
+      "description": "University of Cape Coast · Department of Mathematics",
+      "link": "",
+      "link_label": "View details ↗"
+    },
+    {
+      "label": "2024 — 2025",
+      "title": "Research Assistant",
+      "description": "University of Cape Coast · Department of Mathematics and ICT Education",
+      "link": "",
+      "link_label": "View details ↗"
+    }
+  ],
+  "awards": [
+    {
+      "label": "2025–present",
+      "title": "CA Ghana Scholarship Award",
+      "description": "Institute of Chartered Accountants, Ghana",
+      "link": "",
+      "link_label": "View details ↗"
+    },
+    {
+      "label": "2023–2024 · 2024–2025",
+      "title": "Dean’s Award for Academic Excellence",
+      "description": "University of Cape Coast",
+      "link": "",
+      "link_label": "View details ↗"
+    },
+    {
+      "label": "2022–2023",
+      "title": "Top Performer, Data Science and Analytics Competition",
+      "description": "UCC Dataton Mining",
+      "link": "",
+      "link_label": "View details ↗"
+    }
+  ],
+  "updates": [],
+  "publications": [],
+  "toolkit": "Python · C++ · MATLAB · R · NumPy · SciPy · pandas · LaTeX · Git · GitHub · Linux",
+  "cv_pdf": "assets/Christopher-Nii-Sackey-CV.pdf",
+  "cv_word": "assets/Christopher-Nii-Sackey-CV.docx"
+}

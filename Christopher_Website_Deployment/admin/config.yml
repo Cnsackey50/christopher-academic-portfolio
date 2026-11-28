@@ -1,0 +1,197 @@
+backend:
+  name: github
+  repo: Cnsackey50/christopher-academic-portfolio
+  branch: main
+  base_url: https://REPLACE-WITH-YOUR-VERCEL-DOMAIN.vercel.app
+  auth_endpoint: api/auth
+media_folder: assets
+public_folder: /assets
+publish_mode: editorial_workflow
+collections:
+- name: portfolio
+  label: Academic portfolio
+  files:
+  - name: profile
+    label: Website content
+    file: content/profile.json
+    format: json
+    fields:
+    - name: intro
+      label: Homepage introduction
+      widget: text
+    - name: headline
+      label: Homepage headline
+      widget: string
+    - name: availability
+      label: Availability message
+      widget: text
+    - name: portrait
+      label: Profile photo
+      widget: image
+    - name: about_0
+      label: Biography paragraph 1
+      widget: text
+    - name: about_1
+      label: Biography paragraph 2
+      widget: text
+    - name: research_0_0
+      label: 'Research 1: paragraph 1'
+      widget: text
+    - name: research_0_1
+      label: 'Research 1: title'
+      widget: string
+    - name: research_0_2
+      label: 'Research 1: paragraph 3'
+      widget: text
+    - name: research_0_3
+      label: 'Research 1: paragraph 4'
+      widget: text
+    - name: research_1_0
+      label: 'Research 2: paragraph 1'
+      widget: text
+    - name: research_1_1
+      label: 'Research 2: title'
+      widget: string
+    - name: research_1_2
+      label: 'Research 2: paragraph 3'
+      widget: text
+    - name: research_1_3
+      label: 'Research 2: paragraph 4'
+      widget: text
+    - name: opp_0_0
+      label: 'Opportunity 1: text 1'
+      widget: text
+    - name: opp_0_1
+      label: 'Opportunity 1: title'
+      widget: text
+    - name: opp_0_2
+      label: 'Opportunity 1: text 3'
+      widget: text
+    - name: opp_1_0
+      label: 'Opportunity 2: text 1'
+      widget: text
+    - name: opp_1_1
+      label: 'Opportunity 2: title'
+      widget: text
+    - name: opp_1_2
+      label: 'Opportunity 2: text 3'
+      widget: text
+    - name: opp_intro
+      label: Opportunities introduction
+      widget: text
+    - name: projects
+      label: Projects
+      widget: list
+      fields:
+      - name: label
+        label: Date or category
+        widget: string
+      - name: title
+        label: Title
+        widget: string
+      - name: description
+        label: Description
+        widget: text
+      - name: link
+        label: Optional link
+        widget: string
+        required: false
+      - name: link_label
+        label: Link label
+        widget: string
+        required: false
+    - name: experience
+      label: Experience
+      widget: list
+      fields:
+      - name: label
+        label: Date or category
+        widget: string
+      - name: title
+        label: Title
+        widget: string
+      - name: description
+        label: Description
+        widget: text
+      - name: link
+        label: Optional link
+        widget: string
+        required: false
+      - name: link_label
+        label: Link label
+        widget: string
+        required: false
+    - name: awards
+      label: Awards
+      widget: list
+      fields:
+      - name: label
+        label: Date or category
+        widget: string
+      - name: title
+        label: Title
+        widget: string
+      - name: description
+        label: Description
+        widget: text
+      - name: link
+        label: Optional link
+        widget: string
+        required: false
+      - name: link_label
+        label: Link label
+        widget: string
+        required: false
+    - name: updates
+      label: Research updates
+      widget: list
+      required: false
+      fields:
+      - name: label
+        label: Date or status
+        widget: string
+      - name: title
+        label: Title
+        widget: string
+      - name: description
+        label: Description
+        widget: text
+      - name: link
+        label: Optional link
+        widget: string
+        required: false
+      - name: link_label
+        label: Link label
+        widget: string
+        required: false
+    - name: publications
+      label: Publications
+      widget: list
+      required: false
+      fields:
+      - name: label
+        label: Date or status
+        widget: string
+      - name: title
+        label: Title
+        widget: string
+      - name: description
+        label: Description
+        widget: text
+      - name: link
+        label: Optional link
+        widget: string
+        required: false
+      - name: link_label
+        label: Link label
+        widget: string
+        required: false
+    - name: toolkit
+      label: Research toolkit
+      widget: text
+    - name: cv_pdf
+      label: CV PDF
+      widget: file
+    - name: cv_word
+      label: CV DOCX
+      widget: file
