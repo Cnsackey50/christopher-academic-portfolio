@@ -1,0 +1,3 @@
+V8.2: responsive navigation, keyboard focus, primary headings, labeled controls, scrollable tables, no-JavaScript mobile navigation fallback and asynchronous image decoding.
+Existing mathematical engines, CMS, API, CV, sitemap and verification files retained.
+Static checks: primary heading per public page, inline JavaScript syntax and local file references. Browser automation was blocked by the environment; live mobile, accessibility, performance and indexing checks remain outstanding.
