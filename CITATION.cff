@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the following metadata."
+title: "Christopher Nii Sackey - Academic Portfolio and Research Software"
+type: software
+authors:
+  - family-names: Sackey
+    given-names: Christopher Nii
+    orcid: "https://orcid.org/0009-0007-9313-1825"
+version: "9.1"
+date-released: 2026-11-28
+repository-code: "https://github.com/Cnsackey50/christopher-academic-portfolio"
+url: "https://christopher-academic-portfolio.vercel.app/"
+keywords:
+  - Graph theory
+  - Computational complexity
+  - Graph algorithms
+  - H-coloring
+  - Scientific computing
+  - Mathematical visualization
