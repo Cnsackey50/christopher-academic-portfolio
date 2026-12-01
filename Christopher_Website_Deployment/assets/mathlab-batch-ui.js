@@ -271,6 +271,66 @@
 
   const analytics=MathLabAnalytics.mount(analyticsHost);
 
+  const experimentHost=document.createElement('div');
+
+  analyticsHost.after(experimentHost);
+
+  const experiments=MathLabExperimentUI.mount(
+    experimentHost,{
+      open:async result=>{
+        if(running)throw Error('Experiment is running');
+
+        last=result;
+
+        render();
+
+        $('json').disabled=false;
+        $('csv').disabled=false;
+
+        status('Saved experiment opened.');
+      },
+
+      restore:async result=>{
+        if(running)throw Error('Experiment is running');
+
+        const config=result.config;
+
+        const graphs=MathLabBatch.dataset(
+          JSON.stringify(result.dataset)
+        );
+
+        $('data').value=JSON.stringify(graphs,null,2);
+
+        $('mode').value=config.mode;
+
+        const target=$('target');
+
+        if(config.target){
+
+          if(!Array.from(target.options).some(
+            o=>o.value===config.target
+          )){
+            const option=document.createElement('option');
+
+            option.value=config.target;
+            option.textContent=config.target;
+
+            target.appendChild(option);
+          }
+
+          target.value=config.target;
+        }
+
+        $('threshold').value=
+          config.numerator+'/'+config.denominator;
+
+        $('artifacts').checked=config.artifacts===true;
+
+        status('Saved configuration restored.');
+      }
+    }
+  );
+
   function render(){
     const rows=last.rows;
 
@@ -338,6 +398,7 @@
     $('progress').value=rows.length;
 
     analytics.update(last);
+    experiments.update(last);
   }
 
   $('run').onclick=async()=>{
@@ -414,6 +475,8 @@
 
       last.finished=new Date().toISOString();
       last.stopped=stopped;
+
+      experiments.update(last);
 
       status(stopped
         ? 'Batch stopped. Partial results retained.'

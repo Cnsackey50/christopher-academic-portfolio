@@ -687,3 +687,111 @@ html[data-theme="dark"] .mathlab-ui {
   }
 }
 
+
+/* MathLab Research Experiment Manager */
+
+.mle-manager {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid rgba(100,116,139,.25);
+}
+
+.mle-editor {
+  display: grid;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.mle-editor label {
+  display: grid;
+  gap: 8px;
+}
+
+.mle-editor textarea {
+  width: 100%;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.mle-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mle-history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.mle-record {
+  border: 1px solid rgba(100,116,139,.3);
+  border-radius: 14px;
+  padding: 20px;
+  margin: 14px 0;
+}
+
+.mle-record h4 {
+  font-size: 1.1rem;
+  margin: 0 0 8px;
+}
+
+.mle-meta,
+.mle-notice {
+  font-size: .85rem;
+  opacity: .8;
+}
+
+.mle-metrics {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.mle-metrics > div {
+  padding: 12px;
+  border: 1px solid rgba(100,116,139,.2);
+  border-radius: 10px;
+}
+
+.mle-metrics small {
+  display: block;
+}
+
+.mle-metrics strong {
+  display: block;
+  font-size: 1.3rem;
+  margin-top: 6px;
+}
+
+.mle-notes {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.mle-manager [data-field="status"] {
+  padding: 12px;
+  border-left: 3px solid #168477;
+  background: rgba(22,132,119,.06);
+}
+
+@media (max-width: 760px) {
+  .mle-metrics {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  .mle-record {
+    padding: 14px;
+  }
+
+  .mle-history-header input {
+    width: 100%;
+  }
+}
+
