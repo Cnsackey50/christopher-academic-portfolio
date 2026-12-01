@@ -1,8 +1,8 @@
 const { timingSafeEqual } = require('node:crypto');
 
 function equal(a, b) {
-  const x = Buffer.from(a || '');
-  const y = Buffer.from(b || '');
+  const x = Buffer.from(String(a || '').trim());
+  const y = Buffer.from(String(b || '').trim());
   return x.length === y.length && timingSafeEqual(x, y);
 }
 
