@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  const $ = id => document.getElementById(id);
+  const $ = id => panel.querySelector('#' + id);
 
   let busy = false;
   let last = null;
@@ -20,12 +20,13 @@
        and certified maximum good-vertex optimization.</p>
 
     <label>Cloud access code
-      <input id="hc-access" type="password"
+      <input id="mlhc-access" type="password"
              autocomplete="off">
     </label>
 
     <p>
-      <button id="hc-registry">Load graph library</button>
+      <button id="mlhc-registry">Load graph library</button>
+<p id="mlhc-status" role="status">Ready.</p>
     </p>
 
     <div style="display:grid;
@@ -34,36 +35,36 @@
 
       <div>
         <h3>Source graph G</h3>
-        <select id="hc-g-name">
+        <select id="mlhc-g-name">
           <option value="">Select graph</option>
         </select>
 
-        <button id="hc-g-load">Load G</button>
+        <button id="mlhc-g-load">Load G</button>
 
-        <textarea id="hc-g" rows="10"
+        <textarea id="mlhc-g" rows="10"
           spellcheck="false"
           style="width:100%;box-sizing:border-box;
           margin-top:12px"></textarea>
 
-        <svg id="hc-g-svg" viewBox="0 0 400 320"
+        <svg id="mlhc-g-svg" viewBox="0 0 400 320"
           style="width:100%;border:1px solid #64748b;
           border-radius:12px"></svg>
       </div>
 
       <div>
         <h3>Target graph H</h3>
-        <select id="hc-h-name">
+        <select id="mlhc-h-name">
           <option value="">Select graph</option>
         </select>
 
-        <button id="hc-h-load">Load H</button>
+        <button id="mlhc-h-load">Load H</button>
 
-        <textarea id="hc-h" rows="10"
+        <textarea id="mlhc-h" rows="10"
           spellcheck="false"
           style="width:100%;box-sizing:border-box;
           margin-top:12px"></textarea>
 
-        <svg id="hc-h-svg" viewBox="0 0 400 320"
+        <svg id="mlhc-h-svg" viewBox="0 0 400 320"
           style="width:100%;border:1px solid #64748b;
           border-radius:12px"></svg>
       </div>
@@ -73,16 +74,16 @@
     <div style="display:flex;flex-wrap:wrap;
       gap:12px;margin:20px 0">
 
-      <button id="hc-draw">Draw graphs</button>
-      <button id="hc-solve">Test H-colorability</button>
-      <button id="hc-certify">Optimize and certify</button>
-      <button id="hc-verify">Verify mapping</button>
-      <button id="hc-export">Export result</button>
+      <button id="mlhc-draw">Draw graphs</button>
+      <button id="mlhc-solve">Test H-colorability</button>
+      <button id="mlhc-certify">Optimize and certify</button>
+      <button id="mlhc-verify">Verify mapping</button>
+      <button id="mlhc-export">Export result</button>
 
     </div>
 
     <label>
-      <input id="hc-artifacts" type="checkbox">
+      <input id="mlhc-artifacts" type="checkbox">
       Include proof artifacts when available
     </label>
 
@@ -91,20 +92,20 @@
     <p>Mapping[i] is the index of the target edge
        assigned to source edge i. Indices start at zero.</p>
 
-    <textarea id="hc-mapping" rows="3"
+    <textarea id="mlhc-mapping" rows="3"
       style="width:100%;box-sizing:border-box"
       spellcheck="false"></textarea>
 
-    <p id="hc-status" role="status">Ready.</p>
+    
 
-    <div id="hc-metrics"
+    <div id="mlhc-metrics"
       style="display:grid;
       grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
       gap:12px;margin:20px 0"></div>
 
     <details>
       <summary>Raw research result</summary>
-      <pre id="hc-result"
+      <pre id="mlhc-result"
         style="white-space:pre-wrap;overflow-wrap:anywhere">
       </pre>
     </details>
@@ -145,13 +146,13 @@
 
   function pair() {
     return {
-      G:readGraph('hc-g'),
-      H:readGraph('hc-h')
+      G:readGraph('mlhc-g'),
+      H:readGraph('mlhc-h')
     };
   }
 
   function code() {
-    return $('hc-access').value;
+    return $('mlhc-access').value;
   }
 
   function checkMapping(G,H,m) {
@@ -247,12 +248,12 @@
 
   function clearResult() {
     last=null;
-    $('hc-metrics').replaceChildren();
-    $('hc-result').textContent='';
+    $('mlhc-metrics').replaceChildren();
+    $('mlhc-result').textContent='';
   }
 
   function showMetrics(fields) {
-    $('hc-metrics').replaceChildren();
+    $('mlhc-metrics').replaceChildren();
 
     fields.forEach(([name,value])=>{
       const box=document.createElement('div');
@@ -268,7 +269,7 @@
       number.textContent=value;
 
       box.append(label,number);
-      $('hc-metrics').appendChild(box);
+      $('mlhc-metrics').appendChild(box);
     });
   }
 
@@ -282,11 +283,11 @@
       browser_verification:verified
     };
 
-    $('hc-result').textContent=
+    $('mlhc-result').textContent=
       JSON.stringify(last,null,2);
 
-    draw('hc-g-svg',G,verified);
-    draw('hc-h-svg',H);
+    draw('mlhc-g-svg',G,verified);
+    draw('mlhc-h-svg',H);
 
     const fields=[
       ['Status',result.status||
@@ -331,26 +332,26 @@
 
     controls.forEach(e=>e.disabled=true);
 
-    $('hc-status').textContent=
+    $('mlhc-status').textContent=
       'Computing... Please wait.';
 
     try{
       await task();
 
-      $('hc-status').textContent=
+      $('mlhc-status').textContent=
         'Completed successfully.';
     }catch(e){
-      $('hc-status').textContent='Error: '+e.message;
+      $('mlhc-status').textContent='Error: '+e.message;
     }finally{
       busy=false;
       controls.forEach(e=>e.disabled=false);
     }
   }
 
-  $('hc-registry').onclick=()=>run(async()=>{
+  $('mlhc-registry').onclick=()=>run(async()=>{
     const list=await MathLabCloud.registry(code());
 
-    ['hc-g-name','hc-h-name'].forEach(id=>{
+    ['mlhc-g-name','mlhc-h-name'].forEach(id=>{
       const select=$(id);
       select.replaceChildren();
 
@@ -363,40 +364,40 @@
       });
     });
 
-    $('hc-g-name').value='Petersen';
-    $('hc-h-name').value='S10';
+    $('mlhc-g-name').value='Petersen';
+    $('mlhc-h-name').value='S10';
   });
 
   async function loadNamed(which){
-    const name=$('hc-'+which+'-name').value;
+    const name=$('mlhc-'+which+'-name').value;
 
     if(!name)throw Error('Select a named graph');
 
     const g=await MathLabCloud.named(name,code());
 
-    $('hc-'+which).value=JSON.stringify(g,null,2);
+    $('mlhc-'+which).value=JSON.stringify(g,null,2);
 
     clearResult();
-    $('hc-mapping').value='';
+    $('mlhc-mapping').value='';
 
-    draw('hc-'+which+'-svg',g);
+    draw('mlhc-'+which+'-svg',g);
   }
 
-  $('hc-g-load').onclick=()=>run(()=>loadNamed('g'));
-  $('hc-h-load').onclick=()=>run(()=>loadNamed('h'));
+  $('mlhc-g-load').onclick=()=>run(()=>loadNamed('g'));
+  $('mlhc-h-load').onclick=()=>run(()=>loadNamed('h'));
 
-  $('hc-draw').onclick=()=>run(async()=>{
+  $('mlhc-draw').onclick=()=>run(async()=>{
     const {G,H}=pair();
     clearResult();
-    draw('hc-g-svg',G);
-    draw('hc-h-svg',H);
+    draw('mlhc-g-svg',G);
+    draw('mlhc-h-svg',H);
   });
 
-  $('hc-solve').onclick=()=>run(async()=>{
+  $('mlhc-solve').onclick=()=>run(async()=>{
     const {G,H}=pair();
 
     clearResult();
-    $('hc-mapping').value='';
+    $('mlhc-mapping').value='';
 
     const r=await MathLabCloud.solve(G,H,code());
 
@@ -413,31 +414,31 @@
         throw Error('Browser rejected solver witness');
       }
 
-      $('hc-mapping').value=JSON.stringify(r.mapping);
+      $('mlhc-mapping').value=JSON.stringify(r.mapping);
     }
 
     showResult('solve',G,H,r,v);
   });
 
-  $('hc-verify').onclick=()=>run(async()=>{
+  $('mlhc-verify').onclick=()=>run(async()=>{
     const {G,H}=pair();
 
     clearResult();
 
-    const m=JSON.parse($('hc-mapping').value);
+    const m=JSON.parse($('mlhc-mapping').value);
     const v=checkMapping(G,H,m);
 
     showResult('verify',G,H,{mapping:m},v);
   });
 
-  $('hc-certify').onclick=()=>run(async()=>{
+  $('mlhc-certify').onclick=()=>run(async()=>{
     const {G,H}=pair();
 
     clearResult();
-    $('hc-mapping').value='';
+    $('mlhc-mapping').value='';
 
     const r=await MathLabCloud.certify(
-      G,H,$('hc-artifacts').checked,code()
+      G,H,$('mlhc-artifacts').checked,code()
     );
 
     const v=checkMapping(G,H,r.witness);
@@ -446,14 +447,14 @@
       throw Error('Reported value disagrees with witness');
     }
 
-    $('hc-mapping').value=JSON.stringify(r.witness);
+    $('mlhc-mapping').value=JSON.stringify(r.witness);
 
     showResult('certify',G,H,r,v);
   });
 
-  $('hc-export').onclick=()=>{
+  $('mlhc-export').onclick=()=>{
     if(!last){
-      $('hc-status').textContent='No result to export.';
+      $('mlhc-status').textContent='No result to export.';
       return;
     }
 
@@ -472,25 +473,25 @@
     setTimeout(()=>URL.revokeObjectURL(url),1000);
   };
 
-  ['hc-g','hc-h'].forEach(id=>{
+  ['mlhc-g','mlhc-h'].forEach(id=>{
     $(id).addEventListener('input',()=>{
       clearResult();
-      $('hc-mapping').value='';
-      $('hc-g-svg').replaceChildren();
-      $('hc-h-svg').replaceChildren();
+      $('mlhc-mapping').value='';
+      $('mlhc-g-svg').replaceChildren();
+      $('mlhc-h-svg').replaceChildren();
     });
   });
 
-  $('hc-mapping').addEventListener('input',()=>{
+  $('mlhc-mapping').addEventListener('input',()=>{
     clearResult();
-    $('hc-g-svg').replaceChildren();
-    $('hc-h-svg').replaceChildren();
+    $('mlhc-g-svg').replaceChildren();
+    $('mlhc-h-svg').replaceChildren();
   });
 
-  $('hc-g').value=JSON.stringify(MathLab.K4,null,2);
-  $('hc-h').value=JSON.stringify(MathLab.K4,null,2);
+  $('mlhc-g').value=JSON.stringify(MathLab.K4,null,2);
+  $('mlhc-h').value=JSON.stringify(MathLab.K4,null,2);
 
-  draw('hc-g-svg',MathLab.K4);
-  draw('hc-h-svg',MathLab.K4);
+  draw('mlhc-g-svg',MathLab.K4);
+  draw('mlhc-h-svg',MathLab.K4);
 
 })();
