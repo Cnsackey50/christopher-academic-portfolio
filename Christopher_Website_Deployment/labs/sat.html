@@ -108,7 +108,7 @@ $('sat-preset').onclick=()=>{let p=$('sat-example').value,V=[],E=[];if(p==='sat'
             (r.unsat_certified===true),
           r.model?'Assignment: '+r.model.join(' '):'',
           r.reason||''
-        ].filter(Boolean).join('\\n');
+        ].filter(Boolean).join('\n');
 
         $('sat-trace').textContent=JSON.stringify({
           stats:r.stats,
