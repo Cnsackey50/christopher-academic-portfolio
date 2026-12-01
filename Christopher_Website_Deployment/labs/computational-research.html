@@ -13,4 +13,9 @@
 const projects=document.querySelector('#projects .wrap');if(projects){const filters=document.createElement('div');filters.className='project-filters';filters.setAttribute('aria-label','Filter research projects');let active='All';function apply(){projects.querySelectorAll('.panel').forEach(p=>{const t=p.textContent.toLowerCase();const category=/ongoing/.test(t)?'Ongoing':/coursework|data science/.test(t)?'Computational':'Earlier research';p.hidden=active!=='All'&&category!==active})}for(const name of ['All','Ongoing','Computational','Earlier research']){const b=document.createElement('button');b.type='button';b.className='filter-button';b.textContent=name;b.setAttribute('aria-pressed',String(name===active));b.onclick=()=>{active=name;filters.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));apply()};filters.append(b)}function mount(){const first=projects.querySelector('.panel');if(first&&!filters.isConnected)first.before(filters);apply()}mount();new MutationObserver(mount).observe(projects,{childList:true})}
 })();
 </script>
-<script src="/assets/v7-graph.js"></script><script src="/assets/v8-research.js"></script><script src="/assets/v8-ui.js"></script></body></html>
+<script src="/assets/v7-graph.js"></script><script src="/assets/v8-research.js"></script><script src="/assets/v8-ui.js"></script>
+<script src="/assets/mathlab.js"></script>
+<script src="/assets/mathlab-cloud.js"></script>
+<script src="/assets/mathlab-batch.js"></script>
+<script src="/assets/mathlab-batch-ui.js"></script>
+</body></html>
