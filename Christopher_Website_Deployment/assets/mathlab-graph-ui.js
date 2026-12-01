@@ -6,8 +6,8 @@
   let busy = false;
 
   const panel = document.createElement('section');
-  panel.className = 'card';
-  panel.style.margin = '24px 0';
+  panel.className = 'card ml-workspace ml-graph-workspace';
+  
 
   panel.innerHTML = `
     <h2>MathLab Cloud Graph Studio</h2>

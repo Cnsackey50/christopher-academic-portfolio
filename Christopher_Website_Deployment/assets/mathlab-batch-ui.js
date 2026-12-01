@@ -7,7 +7,7 @@
 
   const panel=document.createElement('section');
 
-  panel.className='soft';
+  panel.className='soft ml-batch-workspace';
   panel.id='mlbatch-laboratory';
 
   panel.innerHTML=`
@@ -18,7 +18,7 @@
       <p>Run reproducible graph experiments using
       the MathLab cloud engine.</p>
 
-      <div class="panel" style="padding:24px">
+      <div class="ml-dashboard">
 
         <div class="lab-controls">
           <label>Cloud access code

@@ -8,7 +8,7 @@
 
   const panel = document.createElement('section');
 
-  panel.className = 'card';
+  panel.className = 'card ml-workspace ml-hcolor-workspace';
   panel.style.cssText =
     'max-width:1180px;margin:32px auto;padding:24px;' +
     'box-sizing:border-box;width:calc(100% - 32px)';
@@ -24,10 +24,8 @@
              autocomplete="off">
     </label>
 
-    <p>
-      <button id="mlhc-registry">Load graph library</button>
+    <div class="ml-toolbar"><button id="mlhc-registry">Load graph library</button></div>
 <p id="mlhc-status" role="status">Ready.</p>
-    </p>
 
     <div style="display:grid;
       grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
