@@ -586,3 +586,104 @@ html[data-theme="dark"] .mathlab-ui {
   }
 }
 
+
+/* MathLab Research Analytics */
+
+.mla-dashboard {
+  margin: 28px 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(100,116,139,.25);
+}
+
+.mla-metrics {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit,minmax(155px,1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.mla-card {
+  border: 1px solid rgba(100,116,139,.3);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.mla-metrics strong {
+  display: block;
+  font-size: 1.65rem;
+  margin-top: 8px;
+}
+
+.mla-charts {
+  display: grid;
+  grid-template-columns: minmax(0,2fr) minmax(0,1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.mla-charts .mla-card {
+  min-width: 0;
+  overflow: auto;
+}
+
+.mla-charts svg {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+}
+
+.mla-charts .mla-card:last-child svg {
+  max-height: 180px;
+}
+
+.mla-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+  font-size: .9rem;
+}
+
+.mla-legend > span:first-child {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.mla-legend strong {
+  margin-left: auto;
+}
+
+.mla-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.mla-records details {
+  border: 1px solid rgba(100,116,139,.25);
+  border-radius: 10px;
+  padding: 14px;
+  margin: 10px 0;
+}
+
+.mla-records summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.mla-records pre {
+  max-height: 420px;
+  overflow: auto;
+  font-size: .8rem;
+}
+
+@media (max-width: 850px) {
+  .mla-charts {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+

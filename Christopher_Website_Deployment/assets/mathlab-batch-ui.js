@@ -264,6 +264,13 @@
     $('data').value=JSON.stringify(graphs,null,2);
   });
 
+  const analyticsHost=document.createElement('div');
+  analyticsHost.className='mla-dashboard';
+
+  $('summary').after(analyticsHost);
+
+  const analytics=MathLabAnalytics.mount(analyticsHost);
+
   function render(){
     const rows=last.rows;
 
@@ -329,6 +336,8 @@
 
     $('progress').max=last.total;
     $('progress').value=rows.length;
+
+    analytics.update(last);
   }
 
   $('run').onclick=async()=>{
