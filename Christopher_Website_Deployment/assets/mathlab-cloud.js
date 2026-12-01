@@ -41,6 +41,13 @@
       request('hcolor-solve', {G,H}, code),
     verify: (G, H, mapping, code) =>
       request('hcolor-verify', {G,H,mapping}, code),
+    threshold: (G, H, k, include_artifacts, code) =>
+      request(
+        'hcolor-threshold',
+        {G,H,k,include_artifacts},
+        code
+      ),
+
     certify: (G, H, include_artifacts, code) =>
       request('hcolor-certify', {G,H,include_artifacts}, code)
   };

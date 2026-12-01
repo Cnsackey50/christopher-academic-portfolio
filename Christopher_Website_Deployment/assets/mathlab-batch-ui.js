@@ -78,7 +78,10 @@
               <option value="color">
                 Exact H-colorability
               </option>
-              <option value="optimize" selected>
+              <option value="threshold" selected>
+                Threshold research (up to 72 vertices)
+              </option>
+              <option value="optimize">
                 Optimize and certify
               </option>
               <option value="expand">

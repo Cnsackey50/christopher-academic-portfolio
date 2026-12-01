@@ -109,6 +109,84 @@
       return row;
     }
 
+
+    if(config.mode==='threshold'){
+
+      const a=config.numerator;
+      const b=config.denominator;
+
+      if(!Number.isInteger(a) ||
+         !Number.isInteger(b) ||
+         b<=0 || a<0 || a>b){
+        throw Error('Invalid research threshold');
+      }
+
+      const k=Math.ceil(G.n*a/b);
+
+      row.threshold=k;
+      row.exact=false;
+
+      const r=await MathLabCloud.threshold(
+        G,H,k,config.artifacts,code
+      );
+
+      row.result=r;
+
+      if(r.n!==G.n || r.k!==k){
+        throw Error('Threshold response mismatch');
+      }
+
+      if(r.status==='SAT'){
+
+        const v=witness(G,H,r.mapping);
+        const good=v.good.length;
+
+        if(r.witness_verified!==true ||
+           good!==r.good_count ||
+           good<k){
+          throw Error('Threshold witness verification failed');
+        }
+
+        row.verification=v;
+        row.good=good;
+        row.bad=v.bad.length;
+        row.proportion=good/G.n;
+        row.lower_bound=good;
+        row.exact=good===G.n;
+        row.upper_bound=G.n;
+
+        row.status=row.exact?'EXACT':'FEASIBLE';
+        row.conclusion='THRESHOLD SATISFIED';
+
+        return row;
+      }
+
+      if(r.status==='UNSAT' &&
+         r.unsat_certified===true &&
+         r.certificate){
+
+        row.status='CERTIFIED UNSAT';
+        row.upper_bound=k-1;
+        row.unsat_certified=true;
+        row.conclusion='COUNTEREXAMPLE CANDIDATE';
+
+        return row;
+      }
+
+      if(r.status==='UNKNOWN' ||
+         r.status==='UNSAT'){
+
+        row.status='UNRESOLVED';
+        row.conclusion='UNRESOLVED';
+        row.reason=r.reason ||
+          'No verified threshold decision obtained';
+
+        return row;
+      }
+
+      throw Error('Unexpected threshold response');
+    }
+
     if(config.mode==='optimize'){
       const r=await MathLabCloud.certify(
         G,H,config.artifacts,code

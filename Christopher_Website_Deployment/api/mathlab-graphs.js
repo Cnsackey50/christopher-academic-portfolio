@@ -132,6 +132,32 @@ module.exports = async function handler(req, res) {
         }
         break;
 
+      case 'hcolor-threshold': {
+        path = '/hcoloring/threshold';
+
+        const G = graph(b.G);
+        const H = graph(b.H);
+
+        if (!Number.isInteger(b.k) ||
+            b.k < 0 || b.k > G.n) {
+          throw new Error('Invalid good-vertex threshold');
+        }
+
+        if (G.n > 72 || H.n > 72) {
+          throw new Error('Threshold graph limit: 72 vertices');
+        }
+
+        payload = {
+          G,
+          H,
+          k:b.k,
+          time_limit:20,
+          include_artifacts:b.include_artifacts === true
+        };
+
+        break;
+      }
+
       case 'hcolor-certify':
         path = '/hcoloring/certify';
         payload = {

@@ -4,6 +4,7 @@
   const MODES={
     structure:'Structural analysis',
     color:'Exact H-colorability',
+    threshold:'Threshold research',
     optimize:'Good-vertex optimization',
     expand:'Triangle expansion comparison'
   };
@@ -133,7 +134,7 @@
           'Target graph: '+(c.mode==='structure'
             ? 'Not applicable'
             : c.target||'Not specified')+'\n'+
-          'Threshold: '+(c.mode==='optimize'
+          'Threshold: '+(['optimize','threshold'].includes(c.mode)
             ? c.numerator+'/'+c.denominator
             : 'Not applicable')+'\n'+
           'Proof artifacts requested: '+

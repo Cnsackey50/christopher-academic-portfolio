@@ -390,7 +390,7 @@
 
       const rows=result.rows;
       const config=result.config||{};
-      const threshold=config.mode==='optimize'
+      const threshold=['optimize','threshold'].includes(config.mode)
         ? config.numerator/config.denominator
         : NaN;
 
