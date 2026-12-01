@@ -4,6 +4,8 @@
   let running=false;
   let stopped=false;
   let last=null;
+  let generationMetadata=null;
+  let generatedDatasetText=null;
 
   const panel=document.createElement('section');
 
@@ -194,6 +196,30 @@
       lock(false);
     }
   }
+
+  const generatorHost=document.createElement('div');
+
+  $('data').closest('label')
+    ? $('data').closest('label').before(generatorHost)
+    : $('data').before(generatorHost);
+
+  MathLabGeneratorUI.mount(
+    generatorHost,
+    (graphs,metadata)=>{
+      if(running){
+        throw Error('Wait for the current experiment');
+      }
+
+      generatedDatasetText=JSON.stringify(graphs,null,2);
+      $('data').value=generatedDatasetText;
+      generationMetadata=metadata;
+
+      status(
+        graphs.length+
+        ' generated graphs ready for experiments.'
+      );
+    }
+  );
 
   $('registry').onclick=()=>action(async()=>{
     const registry=await MathLabCloud.registry(code());
@@ -447,6 +473,9 @@
         config,
         target_graph:H,
         dataset:graphs,
+        generation:$('data').value===generatedDatasetText
+          ? generationMetadata
+          : null,
         total:graphs.length,
         rows:[]
       };
