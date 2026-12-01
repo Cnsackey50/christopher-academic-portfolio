@@ -331,6 +331,10 @@
     }
   );
 
+  const reportHost=document.createElement('div');
+  experimentHost.after(reportHost);
+  const reports=MathLabReportUI.mount(reportHost);
+
   function render(){
     const rows=last.rows;
 
@@ -398,6 +402,7 @@
     $('progress').value=rows.length;
 
     analytics.update(last);
+    reports.update(last);
     experiments.update(last);
   }
 
@@ -475,6 +480,7 @@
 
       last.finished=new Date().toISOString();
       last.stopped=stopped;
+      reports.update(last);
 
       experiments.update(last);
 

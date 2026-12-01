@@ -795,3 +795,75 @@ html[data-theme="dark"] .mathlab-ui {
   }
 }
 
+
+/* MathLab Research Report Generator */
+
+.mlr-workspace {
+  border-top: 1px solid rgba(100,116,139,.25);
+  padding-top: 28px;
+  margin-top: 36px;
+}
+
+.mlr-form {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: 16px;
+  margin: 24px 0;
+  align-items: end;
+}
+
+.mlr-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mlr-form input,
+.mlr-form select {
+  width: 100%;
+  min-width: 0;
+}
+
+.mlr-form button {
+  justify-self: start;
+}
+
+.mlr-workspace .lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mlr-workspace [data-field="status"] {
+  padding: 14px;
+  margin: 20px 0;
+  border-left: 3px solid #168477;
+  background: rgba(22,132,119,.06);
+  overflow-wrap: anywhere;
+}
+
+.mlr-workspace iframe {
+  display: block;
+  width: 100%;
+  height: 780px;
+  background: white;
+  border: 1px solid rgba(100,116,139,.3);
+  border-radius: 12px;
+}
+
+.mlr-note {
+  font-size: .85rem;
+  opacity: .85;
+  margin-top: 18px;
+}
+
+@media (max-width: 760px) {
+  .mlr-form {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  .mlr-workspace iframe {
+    height: 560px;
+  }
+}
+
