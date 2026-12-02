@@ -158,6 +158,15 @@ module.exports = async function handler(req, res) {
         break;
       }
 
+      case 'snark-classify':
+        path = '/snarks/classify';
+        payload = {
+          graph:graph(b.graph),
+          time_limit:20,
+          include_artifacts:b.include_artifacts === true
+        };
+        break;
+
       case 'hcolor-certify':
         path = '/hcoloring/certify';
         payload = {

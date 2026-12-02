@@ -159,6 +159,13 @@
         code
       ),
 
+    classifySnark: (graph, include_artifacts, code) =>
+      request(
+        'snark-classify',
+        {graph,include_artifacts},
+        code
+      ),
+
     certify: (G, H, include_artifacts, code) =>
       request('hcolor-certify', {G,H,include_artifacts}, code)
   };

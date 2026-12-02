@@ -959,3 +959,78 @@ html[data-theme="dark"] .mathlab-ui {
     padding: 14px;
   }
 }
+
+/* MathLab Snark Research Laboratory */
+
+#mlsnark-workspace {
+  margin-block: 28px;
+}
+
+#mlsnark-workspace .ml-dashboard {
+  gap: 14px;
+}
+
+#mlsnark-workspace #mls-visual {
+  display: block;
+  width: 100%;
+  max-height: 460px;
+  background: var(--ml-background);
+  border: 1px solid var(--ml-border);
+  border-radius: 14px;
+}
+
+#mlsnark-workspace #mls-classify {
+  background: var(--ml-primary);
+  border-color: var(--ml-primary);
+  color: white;
+}
+
+#mlsnark-workspace #mls-properties dl {
+  display: grid;
+  grid-template-columns:
+    minmax(140px,1fr) minmax(0,2fr);
+  border: 1px solid var(--ml-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#mlsnark-workspace #mls-properties dt,
+#mlsnark-workspace #mls-properties dd {
+  margin: 0;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--ml-border);
+  overflow-wrap: anywhere;
+}
+
+#mlsnark-workspace #mls-properties dt {
+  font-weight: 600;
+  background: var(--ml-background);
+}
+
+#mlsnark-workspace #mls-result {
+  max-height: 420px;
+  overflow: auto;
+}
+
+#mlsnark-workspace .ml-metrics h3 {
+  margin: 8px 0 0;
+  font-size: 1.15rem;
+}
+
+#mlsnark-workspace td button {
+  margin: 3px;
+}
+
+@media(max-width:760px) {
+  #mlsnark-workspace #mls-properties dl {
+    grid-template-columns: minmax(0,1fr);
+  }
+
+  #mlsnark-workspace .ml-metrics {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+
+  #mlsnark-workspace .ml-toolbar {
+    align-items: stretch;
+  }
+}
