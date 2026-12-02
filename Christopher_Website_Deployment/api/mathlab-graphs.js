@@ -190,6 +190,13 @@ module.exports = async function handler(req, res) {
     }
 
     const response = await fetch(BASE + path, options);
+
+    const retryAfter = response.headers.get('retry-after');
+
+    if (retryAfter) {
+      res.setHeader('Retry-After', retryAfter);
+    }
+
     const data = await response.json();
 
     return res.status(response.status).json(data);

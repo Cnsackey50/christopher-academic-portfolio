@@ -115,6 +115,18 @@
 
         <div class="lab-controls">
           <button id="mlbatch-run">Run experiments</button>
+
+          <button id="mlbatch-resume" disabled>
+            Resume failed graphs
+          </button>
+
+          <button id="mlbatch-restore" disabled>
+            Restore checkpoint
+          </button>
+
+          <button id="mlbatch-clear-checkpoint" disabled>
+            Clear checkpoint
+          </button>
           <button id="mlbatch-stop" disabled>Stop batch</button>
           <button id="mlbatch-json" disabled>Export JSON</button>
           <button id="mlbatch-csv" disabled>Export CSV</button>
@@ -180,6 +192,7 @@
     $('stop').disabled=!value;
     $('json').disabled=value||!last;
     $('csv').disabled=value||!last;
+    updateRecoveryControls();
   }
 
   async function action(fn){
@@ -433,13 +446,149 @@
     analytics.update(last);
     reports.update(last);
     experiments.update(last);
+    updateRecoveryControls();
+  }
+
+  let checkpointWarning='';
+
+  function updateRecoveryControls(){
+    let remaining=0;
+    let available=false;
+
+    try{
+      remaining=last
+        ? MathLabRecovery.pending(last).length
+        : 0;
+    }catch(e){
+      remaining=0;
+    }
+
+    try{
+      available=Boolean(MathLabRecovery.load());
+    }catch(e){
+      available=false;
+    }
+
+    $('resume').disabled=running||remaining===0;
+
+    $('resume').textContent=remaining
+      ? 'Resume failed graphs ('+remaining+')'
+      : 'Resume failed graphs';
+
+    $('restore').disabled=running||!available;
+    $('clear-checkpoint').disabled=running||!available;
+  }
+
+  function checkpoint(){
+    if(!last)return;
+
+    try{
+      MathLabRecovery.save(last);
+      checkpointWarning='';
+    }catch(e){
+      checkpointWarning=
+        ' Checkpoint unavailable; export JSON as backup.';
+      console.warn('Checkpoint could not be saved:',e);
+    }
+
+    updateRecoveryControls();
+  }
+
+  function executionStatus(message){
+    status(message+checkpointWarning);
+  }
+
+  function configureRetryObserver(){
+    MathLabCloud.setRetryObserver(
+      info=>{
+        executionStatus(
+          'Waiting for cloud capacity. Retry '+
+          info.attempt+' of '+info.maxRetries+
+          ' in '+Math.ceil(info.remainingMs/1000)+
+          ' seconds.'
+        );
+      },
+      ()=>stopped
+    );
+  }
+
+  async function execute(indices,access){
+    const graphs=last.dataset;
+    const config=last.config;
+    const H=last.target_graph;
+
+    configureRetryObserver();
+
+    checkpoint();
+    render();
+
+    for(let j=0;j<indices.length;j++){
+      if(stopped)break;
+
+      const i=indices[j];
+
+      executionStatus(
+        'Processing graph '+(i+1)+' of '+last.total+
+        ' (task '+(j+1)+' of '+indices.length+')'
+      );
+
+      try{
+        last.rows[i]=await MathLabBatch.experiment(
+          graphs[i],H,config,access
+        );
+      }catch(e){
+        if(stopped)break;
+
+        last.rows[i]={
+          graph:graphs[i],
+          vertices:graphs[i].n,
+          edges:graphs[i].E.length,
+          status:'ERROR',
+          reason:e.message,
+          http_status:e.status??null,
+          retry_after_ms:e.retryAfterMs??null
+        };
+
+        if([401,403,429,503].includes(e.status)){
+          stopped=true;
+        }
+      }
+
+      checkpoint();
+      render();
+    }
+
+    last.finished=new Date().toISOString();
+    last.stopped=stopped;
+
+    checkpoint();
+    render();
+
+    const remaining=MathLabRecovery.pending(last).length;
+
+    executionStatus(
+      stopped
+        ? 'Batch stopped. Partial results retained. '+
+          remaining+' graphs awaiting recovery.'
+        : 'Batch completed. '+
+          remaining+' graphs awaiting recovery.'
+    );
   }
 
   $('run').onclick=async()=>{
     if(running)return;
 
+    if(last && MathLabRecovery.pending(last).length &&
+       !confirm(
+         'Start a new experiment? Export or save the '+
+         'current results first if you want to retain them.'
+       )){
+      return;
+    }
+
     lock(true);
     stopped=false;
+    checkpointWarning='';
 
     try{
       const graphs=MathLabBatch.dataset($('data').value);
@@ -461,6 +610,8 @@
         throw Error('Enter your cloud access code');
       }
 
+      configureRetryObserver();
+
       status('Preparing experiment...');
 
       const H=config.mode==='structure'
@@ -468,6 +619,8 @@
         : MathLabBatch.normalize(
             await MathLabCloud.named(config.target,access)
           );
+
+      if(stopped)return;
 
       last={
         format:'mathlab-batch-experiment/1',
@@ -483,47 +636,104 @@
         rows:[]
       };
 
-      render();
-
-      for(let i=0;i<graphs.length;i++){
-        if(stopped)break;
-
-        status('Processing graph '+(i+1)+
-          ' of '+graphs.length);
-
-        try{
-          last.rows.push(
-            await MathLabBatch.experiment(
-              graphs[i],H,config,access
-            )
-          );
-        }catch(e){
-          last.rows.push({
-            graph:graphs[i],
-            vertices:graphs[i].n,
-            edges:graphs[i].E.length,
-            status:'ERROR',
-            reason:e.message
-          });
-        }
-
-        render();
-      }
-
-      last.finished=new Date().toISOString();
-      last.stopped=stopped;
-      reports.update(last);
-
-      experiments.update(last);
-
-      status(stopped
-        ? 'Batch stopped. Partial results retained.'
-        : 'Batch completed. Review individual results.');
+      await execute(
+        graphs.map((_,i)=>i),
+        access
+      );
 
     }catch(e){
-      status('Error: '+e.message);
+      executionStatus('Error: '+e.message);
     }finally{
+      MathLabCloud.setRetryObserver(null,null);
       lock(false);
+    }
+  };
+
+  $('resume').onclick=async()=>{
+    if(running||!last)return;
+
+    const access=code();
+
+    if(!access.trim()){
+      status('Enter your cloud access code');
+      return;
+    }
+
+    lock(true);
+    stopped=false;
+    checkpointWarning='';
+
+    try{
+      const recovery=MathLabRecovery.prepare(last);
+
+      if(!recovery.indices.length){
+        status('No unresolved graphs to resume.');
+        return;
+      }
+
+      last=recovery.experiment;
+
+      await execute(recovery.indices,access);
+
+    }catch(e){
+      executionStatus('Recovery error: '+e.message);
+    }finally{
+      MathLabCloud.setRetryObserver(null,null);
+      lock(false);
+    }
+  };
+
+  $('restore').onclick=()=>{
+    if(running)return;
+
+    try{
+      const record=MathLabRecovery.load();
+
+      if(!record){
+        status('No saved checkpoint available.');
+        return;
+      }
+
+      if(last && !confirm(
+        'Replace the displayed results with the checkpoint?'
+      )){
+        return;
+      }
+
+      last=record.experiment;
+
+      if(!last.finished){
+        last.finished=new Date().toISOString();
+        last.stopped=true;
+      }
+
+      render();
+      lock(false);
+
+      status(
+        'Checkpoint restored. '+
+        MathLabRecovery.pending(last).length+
+        ' graphs awaiting recovery.'
+      );
+
+    }catch(e){
+      status('Checkpoint error: '+e.message);
+    }
+  };
+
+  $('clear-checkpoint').onclick=()=>{
+    if(running)return;
+
+    if(!confirm('Remove the temporary experiment checkpoint?')){
+      return;
+    }
+
+    try{
+      MathLabRecovery.clear();
+      updateRecoveryControls();
+      status('Checkpoint cleared. Displayed results retained.');
+    }catch(e){
+      status('Checkpoint error: '+e.message);
     }
   };
 
@@ -595,5 +805,7 @@
   $('data').value=JSON.stringify([
     MathLab.K4
   ],null,2);
+
+  updateRecoveryControls();
 
 })();
